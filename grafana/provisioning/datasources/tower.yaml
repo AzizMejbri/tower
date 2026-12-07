@@ -1,0 +1,13 @@
+# Template: scripts/install-grafana.sh fills in the URL and token.
+apiVersion: 1
+datasources:
+  - name: Tower
+    uid: tower
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: "__URL__"
+    jsonData:
+      auth_method: bearerToken
+      allowedHosts: ["__URL__"]
+    secureJsonData:
+      bearerToken: "__TOKEN__"

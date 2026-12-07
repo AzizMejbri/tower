@@ -1,0 +1,19 @@
+[Unit]
+Description=Tower monitor server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tower
+Group=tower
+StateDirectory=tower
+WorkingDirectory=/var/lib/tower
+ExecStart=/usr/local/bin/monitor-server -config /etc/tower/server.yaml
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

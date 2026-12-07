@@ -1,0 +1,15 @@
+listen_addr: 0.0.0.0:8080
+db_path: tower.db
+token: devtoken123
+
+# Both of these DELETE data, so they are off until you set them.
+# retention_days: 30          # drop everything older than this
+# downsample_after_hours: 24  # keep older metrics as 1-minute averages
+
+# A token per agent (key = its hostname). It can only send data, as that host.
+# agent_tokens:
+#   myhost: some-long-random-string
+
+# TLS (`just cert`). Agents then use https:// and server.ca_file.
+# tls_cert: configs/tls.crt
+# tls_key: configs/tls.key

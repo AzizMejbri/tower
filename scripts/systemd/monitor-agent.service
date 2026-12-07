@@ -1,0 +1,15 @@
+[Unit]
+Description=Tower monitor agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/monitor-agent -config /etc/tower/agent.yaml
+Restart=on-failure
+# Root, limited to what it needs: tracing, and reading logs and /proc of others.
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

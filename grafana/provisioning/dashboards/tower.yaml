@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: tower
+    folder: Tower
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards

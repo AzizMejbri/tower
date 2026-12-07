@@ -1,0 +1,29 @@
+logs:
+  interval: 5
+  logs_path: [proj.log]
+  log_max_acc: 10
+  min_level: log
+
+server:
+  server_url: http://localhost:8080
+  token: devtoken123
+
+processes:
+  - name: monitor-server
+    match: monitor-server
+    trace_syscalls: true
+    allow_list: [openat, read, write, close, connect, accept4]
+  - name: claude
+    match: /opt/claude-code/bin/claude
+    trace_syscalls: true
+    allow_list: [openat, read, write, close, connect, accept4, listen]
+  - name: monitor-agent
+    match: monitor-agent
+  - name: env 
+    match: kitty
+    trace_syscalls: true
+    allow_list: [openat, read, write, close, connect, accept4, listen]
+  - name: demo-thirdparty
+    match: this-will-never-match-any-real-process
+    log_path: demo_thirdparty.log
+
